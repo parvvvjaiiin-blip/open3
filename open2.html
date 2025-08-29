@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Love Scrolling Website</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      height: 100vh;
+      background: linear-gradient(180deg, #ff99cc, #ff3366, #cc0066);
+      font-family: Arial, sans-serif;
+    }
+
+    .text {
+      position: absolute;
+      font-size: 28px;
+      color: #fff;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.6);
+      animation: scrollUp linear forwards;
+      white-space: nowrap;
+    }
+
+    @keyframes scrollUp {
+      from {
+        transform: translateY(100vh);
+        opacity: 1;
+      }
+      to {
+        transform: translateY(-50px);
+        opacity: 1;
+      }
+    }
+
+    .heart {
+      position: absolute;
+      color: #fff;
+      font-size: 20px;
+      opacity: 0.7;
+      animation: floatUp linear forwards;
+    }
+
+    @keyframes floatUp {
+      from {
+        transform: translateY(100vh) rotate(0deg);
+        opacity: 0.8;
+      }
+      to {
+        transform: translateY(-50px) rotate(360deg);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <script>
+    const messages = [
+      "i love youu soo muchhh ❤️",
+      "i am so sorryy 💕",
+      "happyy nine months babyyy 🎉"
+    ];
+
+    // Create scrolling text
+    function createMessage() {
+      const msg = document.createElement("div");
+      msg.className = "text";
+      msg.textContent = messages[Math.floor(Math.random() * messages.length)];
+
+      // Random horizontal position
+      msg.style.left = Math.random() * (window.innerWidth - 200) + "px";
+
+      // Random color
+      msg.style.color = `hsl(${Math.random() * 360}, 80%, 70%)`;
+
+      // Random speed (fast, 2–3 seconds)
+      const duration = 2 + Math.random();
+      msg.style.animationDuration = duration + "s";
+
+      document.body.appendChild(msg);
+
+      // Remove after done
+      setTimeout(() => msg.remove(), duration * 1000);
+    }
+
+    // Create floating hearts
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.textContent = "♥";
+      heart.style.left = Math.random() * window.innerWidth + "px";
+      heart.style.fontSize = 15 + Math.random() * 25 + "px";
+      const duration = 3 + Math.random() * 2;
+      heart.style.animationDuration = duration + "s";
+
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), duration * 1000);
+    }
+
+    // Intervals
+    setInterval(createMessage, 200); // new text every 0.2s
+    setInterval(createHeart, 300);   // new heart every 0.3s
+  </script>
+</body>
+</html>
